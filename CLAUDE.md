@@ -39,6 +39,8 @@ The source repo's `scripts/release.sh` does the heavy lifting (build + rsync int
 | `/public-websites/any-page/?url=<encoded-url>` | `any-page/index.html` — fallback form, still read forever (old links keep working). Produced only when the target isn't `https://` (e.g. `http://localhost:5500/…`), which the fragment form can't round-trip since it drops the scheme. |
 | `/public-websites/<unknown>` | `404.html` |
 
+**`json-editor/` is also first-party, hand-authored** (`index.html`, `editor.js`, `editor.css`, pure `json-tools.js` + `node json-editor/json-tools.test.mjs`). Unlike any-page it IS a `sites.json` card (slug `json-editor`) — edit it directly here, exempt from the "never hand-edit `./<slug>/`" rule.
+
 **`any-page/` is first-party, hand-authored** (like `index.html` / `404.html`) — NOT a generated sub-site dist and NOT a `sites.json` entry. Edit it directly here. The homepage links to it via its own "Bonus" panel (`.bonus` section in `index.html`) — not a `sites.json`-driven card.
 
 `any-page/viewer.js` (+ `any-page/viewer.css`) holds the sandboxed-iframe rendering logic (fetch-with-CORS-proxy-race, `<base>` injection, corner controls) split out of `index.html`'s inline `<script>`/`<style>` for readability — `index.html` imports `renderViewer()`/`ICONS` from it. Single consumer today; not a shared-across-pages module like `panel.css`/`url-field.js` below.

@@ -1,13 +1,30 @@
 {
-  "updated": "2026-08-21",
+  "updated": "2026-11-20",
   "sites": [
+    {
+      "slug": "json-editor",
+      "name": "JSON Editor",
+      "tagline": "Beautify, minify and validate JSON — copy anywhere.",
+      "description": "Two-way JSON tool: minified to formatted and formatted to minified, with line numbers, error line/column, sort keys, indent options, upload, download and copy on every pane. Runs fully in your browser.",
+      "icon": "json-editor/icon.svg",
+      "tags": [
+        "utility",
+        "developer",
+        "json"
+      ],
+      "added": "2026-11-20"
+    },
     {
       "slug": "dpdc-bill-viewer",
       "name": "DPDC Bill History",
       "tagline": "Fetch every DPDC electricity bill for your account, in the browser.",
       "description": "Client-side viewer for DPDC (Dhaka Power Distribution) monthly bills: readings, units, totals, charts, and the original PDFs — one by one, all as ZIP, or data as JSON/CSV. Nothing to install, no account, no data leaves your browser.",
       "icon": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230e1b29'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e8a13d'>৳</text></svg>",
-      "tags": ["utility", "energy", "finance"],
+      "tags": [
+        "utility",
+        "energy",
+        "finance"
+      ],
       "added": "2026-08-21"
     },
     {
@@ -16,7 +33,11 @@
       "tagline": "Offline CGPA tool for Bangladesh honours students.",
       "description": "Browser-only, offline-first PWA to calculate GPA and CGPA for Bangladesh honours-level programmes. Works without internet, installable on mobile and desktop.",
       "icon": "cgpa-calculator/icons/icon-192.png",
-      "tags": ["pwa", "education", "offline"],
+      "tags": [
+        "pwa",
+        "education",
+        "offline"
+      ],
       "added": "2026-05-17"
     },
     {
@@ -25,7 +46,11 @@
       "tagline": "Estimate your monthly electricity usage & units, device by device.",
       "description": "Private, offline-friendly electricity usage calculator. Search, select or add any device and its wattage, set daily hours (with variable usage spans), and see your monthly kWh/units instantly. Save history and export a PDF report. English & বাংলা.",
       "icon": "electricity-calculator/favicon.svg",
-      "tags": ["utility", "energy", "offline"],
+      "tags": [
+        "utility",
+        "energy",
+        "offline"
+      ],
       "added": "2026-06-26"
     }
   ]

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="JSON Editor — beautify minified JSON and minify formatted JSON, with validation and copy everywhere. Runs entirely in your browser." />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../panel.css" />
+    <link rel="stylesheet" href="./editor.css" />
+    <title>JSON Editor · Public Websites</title>
+  </head>
+  <body>
+    <header class="top">
+      <a href="../" class="back-link">← Public Websites</a>
+      <h1>JSON Editor</h1>
+      <p>Validate, beautify and minify JSON. Runs in your browser — nothing is uploaded.</p>
+      <nav class="jump" aria-label="Sections"><a href="#beautify">Minified → Original</a><a href="#minify">Original → Minified</a></nav>
+    </header>
+
+    <main>
+      <section class="conv" id="beautify" data-mode="beautify">
+        <h2>Minified → Original</h2>
+        <div class="grid2">
+          <div class="pane" data-role="in" data-wrap data-title="Minified input"></div>
+          <div class="pane" data-role="out" data-title="Formatted output"></div>
+        </div>
+        <div class="opts">
+          <label>Indent
+            <select data-opt="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+          </label>
+          <label><input type="checkbox" data-opt="sort" /> Sort keys</label>
+        </div>
+      </section>
+
+      <section class="conv" id="minify" data-mode="minify">
+        <h2>Original → Minified</h2>
+        <div class="grid2">
+          <div class="pane" data-role="in" data-title="Formatted input"></div>
+          <div class="pane" data-role="out" data-wrap data-title="Minified output"></div>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" data-opt="sort" /> Sort keys</label>
+        </div>
+      </section>
+    </main>
+    <footer>Built by <a href="https://encryptioner.github.io/" rel="noopener">Mir Mursalin Ankur</a> · <a href="../">More apps</a></footer>
+
+    <script type="module" src="./editor.js"></script>
+  </body>
+</html>
