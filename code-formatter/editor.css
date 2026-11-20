@@ -6,7 +6,7 @@ body { padding: 0 16px 48px; }
 main { max-width: var(--max-w); margin: 0 auto; width: 100%; display: grid; gap: 28px; }
 .conv h2 { font-size: 1.1rem; margin: 16px 0 10px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } .edit { height: 240px; } }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .opts { display: flex; gap: 18px; margin-top: 10px; font-size: 0.85rem; color: var(--text-dim); align-items: center; }
 .opts select { background: var(--bg-elev); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; }
 
@@ -21,7 +21,7 @@ main { max-width: var(--max-w); margin: 0 auto; width: 100%; display: grid; gap:
 .bar button.primary { background: var(--accent); border-color: var(--accent); color: #0b0d12; font-weight: 600; }
 .bar button.primary:hover { color: #0b0d12; filter: brightness(1.1); }
 .bar button.ok { border-color: #4cc38a; color: #4cc38a; }
-.edit { display: flex; height: 320px; background: var(--bg-elev); }
+.edit { display: flex; height: clamp(220px, 42vh, 420px); background: var(--bg-elev); }
 .gutter { overflow: hidden; padding: 12px 8px; text-align: right; color: var(--text-dim); user-select: none; border-right: 1px solid var(--border); min-width: 3.2em; white-space: pre; }
 .gutter, textarea { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .gutter .err { color: #ff8b8b; font-weight: 700; }
@@ -40,3 +40,16 @@ footer { margin-top: auto; padding: 32px 0 0; text-align: center; font-size: 0.8
 :root { color-scheme: dark; }
 /* Minified text is one long line — wrap it instead of forcing a horizontal scrollbar. */
 .pane[data-wrap] textarea { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.conv h2 span { font-size: 0.8rem; font-weight: 400; color: var(--text-dim); margin-left: 6px; }
+.langs { display: flex; gap: 6px; margin-top: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.langs button { flex: none; background: var(--bg-card); color: var(--text-dim); border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; font-size: 0.88rem; cursor: pointer; }
+.langs button:hover { color: var(--text); border-color: var(--accent); }
+.langs button[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) {
+  body { padding: 0 12px 40px; }
+  .top h1 { font-size: 1.35rem; }
+  .bar .title { font-size: 0.72rem; }
+  .status { gap: 8px; }
+}

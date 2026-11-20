@@ -2,19 +2,6 @@
   "updated": "2026-11-20",
   "sites": [
     {
-      "slug": "json-editor",
-      "name": "JSON Editor",
-      "tagline": "Beautify, minify and validate JSON — copy anywhere.",
-      "description": "Two-way JSON tool: minified to formatted and formatted to minified, with line numbers, error line/column, sort keys, indent options, upload, download and copy on every pane. Runs fully in your browser.",
-      "icon": "json-editor/icon.svg",
-      "tags": [
-        "utility",
-        "developer",
-        "json"
-      ],
-      "added": "2026-11-20"
-    },
-    {
       "slug": "dpdc-bill-viewer",
       "name": "DPDC Bill History",
       "tagline": "Fetch every DPDC electricity bill for your account, in the browser.",
@@ -52,6 +39,21 @@
         "offline"
       ],
       "added": "2026-06-26"
+    },
+    {
+      "slug": "code-formatter",
+      "name": "Code Formatter",
+      "tagline": "Beautify & minify JSON, HTML, CSS, JavaScript and XML/SVG.",
+      "description": "Pick a language, then beautify minified code or minify readable code — with line numbers, error line/column, indent options, sort keys (JSON), upload, download and copy on every pane. Runs fully in your browser.",
+      "icon": "code-formatter/icon.svg",
+      "tags": [
+        "utility",
+        "developer",
+        "json",
+        "css",
+        "html"
+      ],
+      "added": "2026-11-20"
     }
   ]
 }
