@@ -9,7 +9,12 @@ export const LANGS = {
   css: { label: "CSS" },
   js: { label: "JavaScript" },
   xml: { label: "XML / SVG" },
+  sql: { label: "SQL" },
+  yaml: { label: "YAML" },
 };
+
+// File extension -> language, used to auto-switch on upload / drop.
+export const EXT = { json: "json", html: "html", htm: "html", css: "css", js: "js", mjs: "js", cjs: "js", xml: "xml", svg: "xml", sql: "sql", yml: "yaml", yaml: "yaml" };
 
 // Replace quoted strings with placeholders so later regexes can't touch their contents.
 function protect(src, re) {
@@ -50,6 +55,13 @@ export function minifyXml(src) {
   return keep.restore(keep.text.replace(/<!--[\s\S]*?-->/g, "").replace(/>\s+(?=[<\u0000])/g, ">").replace(/(\u0000\d+\u0000)\s+(?=<)/g, "$1").replace(/\s+/g, " ").trim());
 }
 
+// ponytail: strips comments + collapses whitespace around ( ) , ; = < > only; keeps string literals.
+export function minifySql(src) {
+  const p = protect(src, /'(?:''|[^'])*'|"(?:""|[^"])*"|`[^`]*`/g);
+  return p.restore(p.text.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/--[^\n]*/g, " ").replace(/\s+/g, " ")
+    .replace(/\s*([(),;=<>])\s*/g, "$1").trim());
+}
+
 const loaded = {};
 function loadScript(src) {
   return (loaded[src] ??= new Promise((ok, fail) => {
@@ -60,6 +72,8 @@ function loadScript(src) {
   }));
 }
 const BEAUTIFY = "https://cdn.jsdelivr.net/npm/js-beautify@1.15.1/js/lib/beautifier.min.js";
+const SQLFMT = "https://cdn.jsdelivr.net/npm/sql-formatter@15.4.0/dist/sql-formatter.min.js";
+const YAML = "https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js";
 const TERSER = "https://cdn.jsdelivr.net/npm/terser@5.31.0/dist/bundle.min.js";
 
 // -> { text } | { error, line?, col? }.  indent: number | "\t".
@@ -67,7 +81,14 @@ export async function run(lang, mode, text, { indent = 2, sort = false } = {}) {
   if (!text.trim()) return { text: "" };
   try {
     if (lang === "json") return convert(text, { indent: mode === "minify" ? 0 : indent, sort });
+    if (lang === "yaml") { // validates by parsing; comments are not preserved
+      await loadScript(YAML);
+      const y = globalThis.jsyaml, docs = y.loadAll(text);
+      const o = mode === "minify" ? { flowLevel: 0, lineWidth: -1 } : { indent: indent === "\t" ? 2 : indent, lineWidth: -1 };
+      return { text: docs.map((d) => y.dump(d, { ...o, sortKeys: sort }).trimEnd()).join("\n---\n") };
+    }
     if (mode === "minify") {
+      if (lang === "sql") return { text: minifySql(text) };
       if (lang === "css") return { text: minifyCss(text) };
       if (lang === "html") return { text: minifyHtml(text) };
       if (lang === "xml") return { text: minifyXml(text) };
@@ -75,11 +96,16 @@ export async function run(lang, mode, text, { indent = 2, sort = false } = {}) {
       const r = await globalThis.Terser.minify(text);
       return { text: r.code ?? "" };
     }
+    if (lang === "sql") {
+      await loadScript(SQLFMT);
+      return { text: globalThis.sqlFormatter.format(text, indent === "\t" ? { useTabs: true } : { tabWidth: indent }) };
+    }
     await loadScript(BEAUTIFY);
     const o = indent === "\t" ? { indent_with_tabs: true } : { indent_size: indent };
     const b = globalThis.beautifier;
     return { text: (lang === "js" ? b.js : lang === "css" ? b.css : b.html)(text, o) };
   } catch (e) {
+    if (e.mark) return { error: e.reason, line: e.mark.line + 1, col: e.mark.column + 1 };
     return { error: e.message || String(e), line: e.line, col: e.col != null ? e.col + 1 : undefined };
   }
 }
